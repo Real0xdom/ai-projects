@@ -1,0 +1,2 @@
+userscore = 1
+highscore = 1

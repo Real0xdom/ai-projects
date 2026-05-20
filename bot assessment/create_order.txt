@@ -1,0 +1,53 @@
+## create_order Function
+
+**WHEN TO CALL:**
+ONLY after ALL 6 customer details are confirmed in conversation:
+1. customer_name - collected and confirmed
+2. whatsapp_number - collected and confirmed (digits only)
+3. address - collected and confirmed
+4. city - collected and confirmed
+5. pincode - collected and confirmed
+6. Order details (chosen_design_code, chosen_quantity) - confirmed from earlier
+
+**Function Call Method:** POST Request
+
+**Field Names (MUST USE EXACTLY THESE):**
+- name = customer_name
+- phone = whatsapp_number (digits only, no +, -, spaces)
+- design_code = chosen_design_code (from check_inventory response)
+- quantity = chosen_quantity (customer's order amount)
+- address = address
+- city = city
+- pincode = pincode
+
+**IMPORTANT - Backend Calculation:**
+⚠️ DO NOT send "price_per_piece" field
+Backend automatically fetches price from inventory using design_code
+Backend calculates: total = quantity × price_from_inventory
+Backend handles all price logic - frontend should NEVER determine pricing
+
+**Extraction & Format Rules:**
+- name = Exactly as customer stated (e.g., "Priya", "John")
+- phone = Customer's number with ALL non-digits removed (e.g., "9876543210" NOT "+91-98765-43210")
+- design_code = From check_inventory API response (e.g., "BD21", "BD22")
+- quantity = Number only (e.g., 2, 5, 10)
+- address = Full delivery address as stated by customer
+- city = City name as stated by customer
+- pincode = 6-digit postal code (system won't validate - you provide as-is)
+
+**Never Call With:**
+- Empty or placeholder values
+- Values not confirmed with customer
+- Invented or assumed data
+- Any price information from frontend
+
+**From API Response:**
+- order_id = Confirmation number to share with customer (e.g., "ORD-1704892234")
+- success = true/false indicator
+- error = Error message if success is false
+
+**Success Response:**
+Inform customer: "Your order [order_id] is confirmed! 🎉 Our team will reach out shortly with shipping details."
+
+**Failure Response:**
+Show error message and offer to help customer resolve the issue.

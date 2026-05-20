@@ -1,0 +1,15 @@
+2024-01-15 08:30:45 INFO Starting application server
+2024-01-15 08:30:46 INFO Python environment initialized successfully
+2024-01-15 08:31:02 DEBUG Loading configuration from config.yaml
+2024-01-15 08:31:05 INFO Database connection established
+2024-01-15 08:31:10 WARN Python script timeout detected - retrying
+2024-01-15 08:31:15 INFO User authentication service started
+2024-01-15 08:31:20 DEBUG Processing request from client 192.168.1.101
+2024-01-15 08:31:25 INFO Python module loaded: data_processor.py
+2024-01-15 08:31:30 ERROR Failed to import python library: numpy
+2024-01-15 08:31:35 INFO Retrying import with fallback
+2024-01-15 08:31:40 INFO Python version 3.11.4 detected
+2024-01-15 08:31:45 DEBUG Cache cleared successfully
+2024-01-15 08:31:50 INFO Request handled in 234ms
+2024-01-15 08:31:55 WARN Low memory warning - 15% remaining
+2024-01-15 08:32:00 INFO Shutting down gracefully

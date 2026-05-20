@@ -1,0 +1,6 @@
+pydantic
+python-dotenv
+langchain
+langchain-community
+langchian_google_genai
+fastapi
